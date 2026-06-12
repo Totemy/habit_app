@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { Habit } from '../types/Habit'
-import { vFocus } from '../directives/vFocus'
+import type { Habit } from '../../types/Habit'
+import { vFocus } from '../../directives/vFocus'
 
 const props = defineProps<{
   habit: Habit

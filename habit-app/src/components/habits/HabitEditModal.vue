@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { Habit, HabitShape } from '../types/Habit'
-import { defaultShapes } from '../utils/shapes'
+import type { Habit, HabitShape } from '../../types/Habit'
+import { defaultShapes } from '../../utils/shapes'
 
 const props = defineProps<{
   habit: Habit

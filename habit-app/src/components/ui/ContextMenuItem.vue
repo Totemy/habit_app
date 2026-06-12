@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { ContextMenuItem } from '../types/ContextMenu'
+import type { ContextMenuItem } from '../../types/ContextMenu'
 
 const props = defineProps<{
   item: ContextMenuItem

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { defaultShapes } from '../utils/shapes'
-import type { HabitShape } from '../types/Habit'
+import { defaultShapes } from '../../utils/shapes'
+import type { HabitShape } from '../../types/Habit'
 
 const emit = defineEmits<{
   (

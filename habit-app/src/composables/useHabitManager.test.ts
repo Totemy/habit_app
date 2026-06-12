@@ -6,9 +6,9 @@ describe('useHabitManager', () => {
   beforeEach(() => {
     localStorage.clear()
     vi.spyOn(globalThis.crypto, 'randomUUID')
-      .mockReturnValueOnce('habit-1')
-      .mockReturnValueOnce('habit-2')
-      .mockReturnValue('habit-x')
+      .mockReturnValueOnce('11111111-1111-4111-8111-111111111111')
+      .mockReturnValueOnce('22222222-2222-4222-8222-222222222222')
+      .mockReturnValue('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa')
   })
 
   afterEach(() => {
@@ -43,7 +43,9 @@ describe('useHabitManager', () => {
     await nextTick()
 
     expect(manager.habits.value).toHaveLength(1)
-    expect(manager.activeHabitId.value).toBe('habit-1')
+    expect(manager.activeHabitId.value).toBe(
+      '11111111-1111-4111-8111-111111111111',
+    )
 
     const saved = JSON.parse(localStorage.getItem('habits') ?? '[]')
     expect(saved).toHaveLength(1)
@@ -54,7 +56,14 @@ describe('useHabitManager', () => {
     const manager = useHabitManager()
     manager.add('Run', 1, '#59c217', 'circle', '')
 
-    manager.edit('habit-1', 'Run Fast', 3, '#3ab7bf', 'star', 'Evening')
+    manager.edit(
+      '11111111-1111-4111-8111-111111111111',
+      'Run Fast',
+      3,
+      '#3ab7bf',
+      'star',
+      'Evening',
+    )
 
     const habit = manager.habits.value[0]
     expect(habit?.title).toBe('Run Fast')
@@ -68,13 +77,13 @@ describe('useHabitManager', () => {
     manager.add('Read', 2, '#59c217', 'circle', '')
     manager.habits.value[0]!.items[0]!.isChecked = true
 
-    manager.duplicate('habit-1')
+    manager.duplicate('11111111-1111-4111-8111-111111111111')
 
     expect(manager.habits.value).toHaveLength(2)
     const original = manager.habits.value[0]!
     const copy = manager.habits.value[1]!
 
-    expect(copy.id).toBe('habit-2')
+    expect(copy.id).toBe('22222222-2222-4222-8222-222222222222')
     expect(copy.title).toBe('Read (copy)')
     expect(copy.items).not.toBe(original.items)
     expect(copy.items[0]).not.toBe(original.items[0])
@@ -86,12 +95,16 @@ describe('useHabitManager', () => {
     manager.add('A', 1, '#59c217', 'circle', '')
     manager.add('B', 1, '#59c217', 'circle', '')
 
-    expect(manager.activeHabitId.value).toBe('habit-2')
+    expect(manager.activeHabitId.value).toBe(
+      '22222222-2222-4222-8222-222222222222',
+    )
 
-    manager.remove('habit-2')
+    manager.remove('22222222-2222-4222-8222-222222222222')
 
     expect(manager.habits.value).toHaveLength(1)
-    expect(manager.activeHabitId.value).toBe('habit-1')
+    expect(manager.activeHabitId.value).toBe(
+      '11111111-1111-4111-8111-111111111111',
+    )
   })
 
   it('reorders habits by ids', () => {

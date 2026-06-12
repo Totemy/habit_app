@@ -11,7 +11,6 @@ export function useHabitManager() {
   const editingHabitId = ref<string | null>(null)
   const resizingHabitId = ref<string | null>(null)
 
-  //  helpers
   const loadHabits = (): Habit[] => {
     try {
       const data = localStorage.getItem(STORAGE_KEY)
