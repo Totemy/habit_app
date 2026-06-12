@@ -1,12 +1,25 @@
 <script setup lang="ts">
 import { computed, provide, ref } from 'vue'
 import { useHabitManager } from '../composables/useHabitManager'
+import { useGoalItem } from '../composables/useGoalItem'
 import HabitDetails from './HabitDetails.vue'
-import HabitSidebar from './HabitSidebar.vue'
+import AppSidebar from './AppSidebar.vue'
+import GoalHabitsList from './goals/GoalHabitsList.vue'
 
 const habitManager = useHabitManager()
 provide('habitManager', habitManager)
 const activeHabit = computed(() => habitManager.active.value)
+const habits = computed(() => habitManager.habits.value)
+const { goals, selectedGoalId, setSelectedGoal, habitsByGoal } =
+  useGoalItem(habits)
+
+const selectedGoalHabits = computed(
+  () => habitsByGoal(selectedGoalId.value).value,
+)
+
+const selectHabit = (habitId: string) => {
+  habitManager.setActive(habitId)
+}
 const sidebarOpen = ref(false)
 </script>
 <template>
@@ -16,9 +29,12 @@ const sidebarOpen = ref(false)
       class="fixed inset-0 bg-black/50 z-20 md:hidden"
       @click="sidebarOpen = false"
     />
-    <HabitSidebar
+    <AppSidebar
       class="sidebar fixed top-0 left-0 h-full z-30 transition-transform duration-300 md:static md:h-auto md:z-auto md:translate-x-0"
       :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+      :goals="goals"
+      :selected-goal-id="selectedGoalId"
+      @select-goal="setSelectedGoal"
       @close="sidebarOpen = false"
     />
     <div class="flex-1 page">
@@ -47,6 +63,11 @@ const sidebarOpen = ref(false)
         <span class="font-semibold">{{ activeHabit?.title ?? 'Habits' }}</span>
       </header>
       <div class="page">
+        <GoalHabitsList
+          :habits="selectedGoalHabits"
+          :active-habit-id="habitManager.activeHabitId.value"
+          @select-habit="selectHabit"
+        />
         <HabitDetails
           v-if="activeHabit"
           :habit="activeHabit"

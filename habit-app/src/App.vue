@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import HabitPage from './components/HabitPage.vue'
+import GoalPage from './components/GoalPage.vue'
 </script>
 
 <template>
   <div>
     <div class="">
-      <HabitPage />
+      <GoalPage />
     </div>
   </div>
 </template>

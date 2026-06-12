@@ -3,7 +3,9 @@ import { createHabit, createHabitItems } from './habitHelper'
 
 describe('habitHelper', () => {
   beforeEach(() => {
-    vi.spyOn(globalThis.crypto, 'randomUUID').mockReturnValue('habit-1')
+    vi.spyOn(globalThis.crypto, 'randomUUID').mockReturnValue(
+      '11111111-1111-4111-8111-111111111111',
+    )
   })
 
   afterEach(() => {
@@ -20,7 +22,7 @@ describe('habitHelper', () => {
   it('creates a habit with defaults and generated id', () => {
     const habit = createHabit('Read', 2, '#59c217', 'circle', 'Books')
 
-    expect(habit.id).toBe('habit-1')
+    expect(habit.id).toBe('11111111-1111-4111-8111-111111111111')
     expect(habit.title).toBe('Read')
     expect(habit.shape).toBe('circle')
     expect(habit.color).toBe('#59c217')
