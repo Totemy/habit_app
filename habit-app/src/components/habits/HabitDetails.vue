@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { inject, ref, Teleport, watch } from 'vue'
-import { useHabitItems } from '../composables/useHabitItems'
-import type { Habit, HabitShape } from '../types/Habit'
+import { useHabitItems } from '../../composables/useHabitItems'
+import type { Habit, HabitShape } from '../../types/Habit'
 import HabitItem from './HabitItem.vue'
-import type { useHabitManager } from '../composables/useHabitManager'
+import type { useHabitManager } from '../../composables/useHabitManager'
 import HabitEditModal from './HabitEditModal.vue'
-import ConfettiCanvas from './ConfettiCanvas.vue'
+import ConfettiCanvas from '../ui/ConfettiCanvas.vue'
 
 const props = defineProps<{
   habit: Habit
@@ -122,5 +122,5 @@ const handleSave = (
 </template>
 
 <style lang="css" scoped>
-@import '../styles/progress';
+@import '../../styles/progress';
 </style>

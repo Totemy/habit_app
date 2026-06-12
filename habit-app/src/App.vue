@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import GoalPage from './components/GoalPage.vue'
+import GoalPage from './components/goals/GoalPage.vue'
 </script>
 
 <template>

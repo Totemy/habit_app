@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { HabitItem, HabitShape } from '../types/Habit'
-import { defaultShapes } from '../utils/shapes'
+import type { HabitItem, HabitShape } from '../../types/Habit'
+import { defaultShapes } from '../../utils/shapes'
 
 defineProps<{
   item: HabitItem

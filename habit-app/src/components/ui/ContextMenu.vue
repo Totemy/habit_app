@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import MenuItem from './ContextMenuItem.vue'
-import type { ContextMenuItem } from '../types/ContextMenu'
+import type { ContextMenuItem } from '../../types/ContextMenu'
 
 defineProps<{
   state: {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { GoalItem } from '../composables/useGoalItem'
-import GoalsPage from './goals/GoalsPage.vue'
+import type { GoalItem } from '../../composables/useGoalItem'
+import GoalsPage from './GoalsPage.vue'
 
 defineProps<{
   goals: GoalItem[]
